@@ -1,0 +1,62 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int list1[10] = {0};
+    int list2[10] = {8, 5, 12};
+    int list3[3] = {5, 6, 3};
+    int list4[25] = {4, 7};
+
+    cout << "list1: ";
+    for (int i = 0; i < 10; i++) {
+        cout << list1[i] << " ";
+    }
+
+    cout << "\nlist2: ";
+    for (int i = 0; i < 10; i++) {
+        cout << list2[i] << " ";
+    }
+
+    cout << "\nlist3: ";
+    for (int i = 0; i < 3; i++) {
+        cout << list3[i] << " ";
+    }
+
+    cout << "\nlist4: ";
+    for (int i = 0; i < 25; i++) {
+        cout << list4[i] << " ";
+    }
+
+    return 0;
+}
+
+
+
+
+Sample output 
+
+list1: 0 0 0 0 0 0 0 0 0 0
+list2: 8 5 12 0 0 0 0 0 0 0
+list3: 5 6 3
+list4: 4 7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+Observation
+When you initialize only part of an array, C++ automatically fills the remaining elements with zeros.
+So in list2, after the first three values (8, 5, 12), the rest are all 0.
+The same happens with list4 — the first two elements are assigned (4 and 7), while the rest are zeros.
+
+Invalid Initialization Example
+int list5[5] = {4, , 7, 9};
+
+This code will cause a compiler error because you can’t leave an empty comma in an initializer list.
+
+Compiler Message (Example)
+error: expected expression before ',' token
+
+1. What happens to the uninitialized components?
+Any elements that you don’t explicitly assign values to are automatically set to 0.
+This is C++’s way of ensuring that the array has defined values even if not all positions are initialized. It prevents random or garbage values from appearing.
+
+2. Why does the compiler raise an error for int list5[5] = {4, , 7, 9};?
+The compiler raises an error because there’s a missing value between the commas. C++ expects a valid number or expression after every comma inside the braces {}. When it finds nothing there, it doesn’t know what to assign, so it stops with a syntax error.
+Basically, C++ doesn’t allow you to “skip” an element this way — if you want it to be zero, you must either omit all later elements or explicitly set it to 0.
